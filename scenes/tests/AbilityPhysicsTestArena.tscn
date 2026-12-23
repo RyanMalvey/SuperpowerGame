@@ -1,0 +1,182 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/tests/AbilityPhysicsTestArena.cs" id="1_arena"]
+
+[sub_resource type="Environment" id="Environment_arena"]
+background_mode = 1
+background_color = Color(0.035, 0.05, 0.085, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.7, 0.8, 1, 1)
+ambient_light_energy = 0.65
+reflected_light_source = 2
+tonemap_mode = 0
+
+[sub_resource type="BoxShape3D" id="Floor_shape"]
+size = Vector3(28, 0.5, 18)
+
+[sub_resource type="StandardMaterial3D" id="Floor_material"]
+albedo_color = Color(0.105, 0.15, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Floor_mesh"]
+size = Vector3(28, 0.5, 18)
+material = SubResource("Floor_material")
+
+[sub_resource type="StyleBoxFlat" id="Panel_style"]
+bg_color = Color(0.035, 0.055, 0.09, 0.96)
+border_width_bottom = 2
+border_color = Color(0.15, 0.55, 0.8, 1)
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="Log_style"]
+bg_color = Color(0.025, 0.04, 0.065, 0.96)
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+
+[node name="AbilityPhysicsTestArena" type="Node3D"]
+script = ExtResource("1_arena")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_arena")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55, -30, 0)
+light_color = Color(1, 0.93, 0.8, 1)
+light_energy = 1.5
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 19, 24)
+rotation_degrees = Vector3(-37, 0, 0)
+projection = 1
+size = 22.0
+current = true
+far = 100.0
+
+[node name="Floor" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.25, 0)
+collision_layer = 1
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("Floor_shape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("Floor_mesh")
+
+[node name="Abilities" type="Node3D" parent="."]
+
+[node name="LaneA" type="Label3D" parent="."]
+position = Vector3(0, 0.1, -6.8)
+rotation_degrees = Vector3(-90, 0, 0)
+text = "LANE A"
+font_size = 48
+pixel_size = 0.014
+modulate = Color(0.5, 0.8, 1, 1)
+
+[node name="LaneB" type="Label3D" parent="."]
+position = Vector3(0, 0.1, 6.2)
+rotation_degrees = Vector3(-90, 0, 0)
+text = "LANE B"
+font_size = 48
+pixel_size = 0.014
+modulate = Color(1, 0.8, 0.4, 1)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Top" type="PanelContainer" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 170.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("Panel_style")
+
+[node name="Column" type="VBoxContainer" parent="HUD/Top"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="HUD/Top/Column"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "ABILITY PHYSICS LAB  /  JOLT + C#"
+
+[node name="Cases" type="HBoxContainer" parent="HUD/Top/Column"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Rock" type="Button" parent="HUD/Top/Column/Cases"]
+layout_mode = 2
+text = "1  Rock vs Rock"
+
+[node name="Sharpness" type="Button" parent="HUD/Top/Column/Cases"]
+layout_mode = 2
+text = "2  Tip vs Flat"
+
+[node name="Embedding" type="Button" parent="HUD/Top/Column/Cases"]
+layout_mode = 2
+text = "3  Embed vs Break-Through"
+
+[node name="Phase" type="Button" parent="HUD/Top/Column/Cases"]
+layout_mode = 2
+text = "4  Liquid vs Ice"
+
+[node name="Explosion" type="Button" parent="HUD/Top/Column/Cases"]
+layout_mode = 2
+text = "5  Detonation"
+
+[node name="Actions" type="HBoxContainer" parent="HUD/Top/Column"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Reset" type="Button" parent="HUD/Top/Column/Actions"]
+layout_mode = 2
+text = "R  Replay / Refill"
+
+[node name="Freeze" type="Button" parent="HUD/Top/Column/Actions"]
+layout_mode = 2
+text = "F  Freeze / Thaw"
+
+[node name="Detonate" type="Button" parent="HUD/Top/Column/Actions"]
+layout_mode = 2
+text = "X  Detonate"
+
+[node name="Drain" type="Button" parent="HUD/Top/Column/Actions"]
+layout_mode = 2
+text = "M  Drain mana"
+
+[node name="Charge" type="Button" parent="HUD/Top/Column/Actions"]
+layout_mode = 2
+text = "Hold C / this button: cosmetic charge"
+
+[node name="Description" type="Label" parent="HUD/Top/Column"]
+layout_mode = 2
+text = "Select a test above. All launches use gravity-free lanes to isolate collision behavior."
+autowrap_mode = 3
+
+[node name="Bottom" type="PanelContainer" parent="HUD"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -150.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("Log_style")
+
+[node name="Column" type="VBoxContainer" parent="HUD/Bottom"]
+layout_mode = 2
+
+[node name="Status" type="Label" parent="HUD/Bottom/Column"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.85, 1, 1)
+text = "Mana / selected body telemetry"
+
+[node name="Events" type="Label" parent="HUD/Bottom/Column"]
+layout_mode = 2
+text = "Collision outcomes appear here and in Output."
+autowrap_mode = 3

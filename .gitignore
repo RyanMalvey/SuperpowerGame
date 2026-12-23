@@ -1,0 +1,25 @@
+# Godot imports, caches, and generated script identifiers
+**/.godot/
+**/*.uid
+.mono/
+export.cfg
+export_credentials.cfg
+
+# C# and IDE output
+**/bin/
+**/obj/
+.vs/
+.idea/
+*.csproj.user
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Local tool installations, exports, and OS noise
+.tools/
+builds/
+exports/
+.DS_Store
+Thumbs.db
+desktop.ini

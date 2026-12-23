@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/tests/AbilityPhysicsTestArena.tscn" id="1_world"]
+[ext_resource type="Script" path="res://scripts/sandbox/AbilitySandbox.cs" id="2_controller"]
+
+[node name="AbilitySandbox" instance=ExtResource("1_world")]
+script = ExtResource("2_controller")

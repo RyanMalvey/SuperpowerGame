@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3]
+[ext_resource type="Script" path="res://scripts/player/runtime/PlayerCharacter.cs" id="1"]
+[ext_resource type="Script" path="res://scripts/player/runtime/PlayerSpellCaster.cs" id="2"]
+[sub_resource type="CapsuleShape3D" id="Capsule"]
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1")
+collision_layer = 4
+collision_mask = 3
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Capsule")
+[node name="ViewPivot" type="Node3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="ViewPivot"]
+current = true
+fov = 80.0
+near = 0.05
+far = 150.0
+[node name="SpellCaster" type="Node" parent="."]
+script = ExtResource("2")
